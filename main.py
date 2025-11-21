@@ -10,7 +10,12 @@ def get_book_text(file_path: str) -> str:
 
 
 def main():
-    file_path = sys.argv[1]
+    args = sys.argv
+    if len(args) < 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+
+    file_path = args[1]
     contents = get_book_text(file_path)
     print(f"Found {count_words(contents)} total words")
 
